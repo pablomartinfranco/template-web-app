@@ -1,0 +1,42 @@
+# Node / pnpm
+**/node_modules/
+.pnpm-store/
+.pnp.*
+.pnp.js
+.pnp.cjs
+
+# Build output
+**/dist/
+**/build/
+*.tsbuildinfo
+
+# Logs
+*.log*
+
+# Environment files
+.env
+.env.*
+!.env.*
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# IDEs / editors
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.sw?
+
+# Coverage
+coverage/
+*.lcov
+
+# Temporary
+*.tmp
+*.temp
+*.bak
+
+# Vite
+vite.config.ts.timestamp-*
