@@ -1,0 +1,19 @@
+{
+  "todos": [
+    {
+      "id": 1,
+      "text": "Setup the project template",
+      "completed": true
+    },
+    {
+      "id": 2,
+      "text": "Build a sample feature with Drizzle",
+      "completed": false
+    },
+    {
+      "id": 3,
+      "text": "Seed the in-memory database from this JSON",
+      "completed": false
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "@app/server",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "type": "module",
+  "sideEffects": false,
+  "scripts": {
+    "dev": "vite-node --watch src/index.ts",
+    "build": "tsup",
+    "build:tsc": "tsc -b --verbose --listEmittedFiles",
+    "postbuild": "terser dist/index.js -c -m -o dist/index.min.js",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@app/shared": "1.0.0",
+    "@effect/io": "^0.41.2",
+    "@electric-sql/pglite": "^0.3.10",
+    "@hono/node-server": "^1.19.4",
+    "@hono/trpc-server": "^0.4.0",
+    "@trpc/server": "^11.6.0",
+    "drizzle-orm": "^0.44.5",
+    "hono": "^4.9.9",
+    "ky": "^1.11.0",
+    "pino": "^9.11.0",
+    "postgres": "^3.4.7",
+    "purify-ts": "^2.1.2",
+    "zod": "^4.1.11"
+  },
+  "devDependencies": {
+    "@types/node": "^24.5.2",
+    "drizzle-kit": "^0.31.5",
+    "pino-pretty": "^13.1.1",
+    "terser": "^5.44.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.2",
+    "vite-node": "^3.2.4"
+  }
+}

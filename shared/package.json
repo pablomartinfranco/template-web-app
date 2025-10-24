@@ -1,0 +1,32 @@
+{
+  "name": "@app/shared",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "dev": "tsup --watch --silent",
+    "build": "tsup",
+    "build:tsc": "tsc -b --verbose --listEmittedFiles",
+    "postbuild": "terser dist/index.js -c -m -o dist/index.min.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@trpc/server": "^11.6.0",
+    "zod": "^4.1.11"
+  },
+  "devDependencies": {
+    "@types/node": "^24.5.2",
+    "terser": "^5.44.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.2"
+  }
+}

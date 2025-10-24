@@ -1,0 +1,26 @@
+{
+  "name": "app",
+  "type": "module",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "server",
+    "client",
+    "tools"
+  ],
+  "scripts": {
+    "dev": "node tools/scripts/dev.js",
+    "start": "node tools/scripts/start.js",
+    "build": "npm run build --workspaces --if-present",
+    "postbuild": "npm run postbuild --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "analyze": "npm run analyze --workspaces --if-present",
+    "clean": "rimraf dist",
+    "eslint": "eslint .",
+    "eslint-fix": "eslint . --fix",
+    "prettier-check": "prettier --check .",
+    "prettier-write": "prettier --write .",
+    "check": "npm run prettier-check && npm run eslint",
+    "fix": "npm run prettier-write && npm run eslint-fix"
+  }
+}

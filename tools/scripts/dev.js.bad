@@ -1,0 +1,16 @@
+import concurrently from 'concurrently';
+
+concurrently(
+  [
+    { command: 'npm run dev --workspace @app/shared', name: 'shared', prefixColor: 'cyan' },
+    { command: 'npm run dev --workspace @app/server', name: 'server', prefixColor: 'green' },
+    { command: 'npm run dev --workspace @app/client', name: 'client', prefixColor: 'blue' }
+  ],
+  {
+    killOthers: ['failure', 'success'],
+    restartTries: 0
+  }
+).then(
+  () => console.log('All processes exited'),
+  () => console.error('One of the processes failed')
+);

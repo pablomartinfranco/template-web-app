@@ -1,0 +1,4 @@
+[shockhosting]
+# shock_host_ip         ansible_host=104.225.130.94           ansible_user=alphalab
+# shock_host_stable     ansible_host=fl-s2.shockhosting.com   ansible_user=alphalab
+shock_host_alphalab   ansible_host=alphalab.com.ar          ansible_user=alphalab

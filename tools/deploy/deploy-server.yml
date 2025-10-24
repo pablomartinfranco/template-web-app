@@ -1,0 +1,34 @@
+- hosts: shockhosting
+  gather_facts: no
+  become: no
+
+  vars:
+    ansible_user: alphalab
+    local_folder: './apps/app-server/dist/'
+    # remote_folder: "/home/{{ ansible_user }}/web/heron/apps.heron.com.ar/api/"
+    remote_folder: '/home/{{ ansible_user }}/web/heron/qa-apps-heron.com.ar/api/'
+
+  tasks:
+    - name: Synchronization using rsync protocol (push)
+      ansible.posix.synchronize:
+        src: '{{ local_folder }}'
+        dest: '{{ remote_folder }}'
+        mode: push
+        delete: no
+        archive: yes
+        recursive: yes
+        rsync_opts:
+          - '--exclude=.git'
+          - '--exclude=*.pyc'
+          - '--exclude=.*'
+          - '--exclude=inventory'
+          - '--exclude=deploy.yml'
+          - '--exclude=deploy-*.yml'
+          - '--chmod=0755'
+          # - "--dry-run"
+#    - name: Create a relative symlink for index.html
+#      file:
+#        src: "{{ remote_folder }}/index.html"
+#        dest: "/home/{{ ansible_user }}/heron.com.ar/index.html"
+#        state: link
+
